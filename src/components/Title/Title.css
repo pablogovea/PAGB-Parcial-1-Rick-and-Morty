@@ -1,0 +1,39 @@
+.title-container {
+    background-color: #ffffff; /* Fondo blanco para la parte superior */
+    width: 100%;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-box {
+    margin-bottom: 20px;
+}
+
+.logo-image {
+    width: 100%;
+    max-width: 500px; /* Tamaño controlado para que no sature la pantalla */
+    height: auto;
+}
+
+.title-text {
+    /* Tipografía robusta como la de la captura */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 5.625rem; /* Tamaño grande para el impacto visual */
+    font-weight: 900;
+    color: #202329;
+    margin: 0;
+    text-align: center;
+}
+
+/* Responsivo para que no se vea gigante en el celular de tus compañeros del IEST */
+@media (max-width: 600px) {
+    .title-text {
+        font-size: 2.5rem;
+    }
+    .logo-image {
+        max-width: 300px;
+    }
+}

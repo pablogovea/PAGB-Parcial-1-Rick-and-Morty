@@ -1,0 +1,61 @@
+/* 1. RESET Y BOX-SIZING: 
+    Fundamental en cualquier examen. 'border-box' asegura que el padding 
+    no haga que los elementos crezcan más de lo que definiste en su ancho. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh; /* Ocupa al menos el 100% de la altura de la pantalla */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. CONTENEDOR DE LA SECCIÓN (EL "PISO"):
+   Usa Flexbox para asegurar que el contenido dentro esté centrado. */
+.cards-section {
+    background-color: #181b21; /* El color oscuro típico de la API de Rick & Morty */
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente el grid de cartas */
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 3. EL GRID (EL CORAZÓN DEL DISEÑO):
+   Aquí es donde las cartas se acomodan una al lado de la otra. */
+.characters-grid {
+    display: flex;
+    flex-wrap: wrap; /* CLAVE: Si una carta no cabe, se baja automáticamente a la siguiente fila */
+    justify-content: center; /* Centra las cartas si sobra espacio a los lados */
+    gap: 20px; /* Espaciado uniforme entre cada carta */
+    max-width: 1920px; /* Evita que las cartas se estiren demasiado en monitores gigantes */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------
+   4. MEDIA QUERIES (LOS PUNTOS DE INTERRUPCIÓN / BREAKPOINTS)
+   Esto es lo que hace que tu página sea "Responsiva".
+   --------------------------------------------------------- */
+
+/* Cuando la pantalla mide 1250px o menos (Laptops o tablets grandes) */
+@media (max-width: 1250px) {
+    .characters-grid {
+        /* Nota: Aquí intentas usar grid-template, pero tu grid principal es Flex. 
+           En el examen, asegúrate de mantener la consistencia o cambiar a display: grid */
+        grid-template-columns: repeat(1, 600px); 
+    }
+}
+
+/* 5. DISEÑO PARA CELULARES (Pantallas de 620px o menos) */
+@media (max-width: 620px) {
+    .characters-grid {
+        /* '1fr' significa que la carta usará TODO el ancho disponible del celular */
+        grid-template-columns: 1fr; 
+        width: 100%;
+    }
+}

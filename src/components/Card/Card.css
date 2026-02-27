@@ -1,0 +1,176 @@
+/* 1. EL CONTENEDOR (Estructura Híbrida):
+   Aquí aplicas lo que preguntaste al inicio: elementos que se hacen grandes o chicos. */
+.card-container {
+    display: flex; /* Por defecto, imagen e info van de lado (horizontal) */
+    width: 100%; 
+    max-width: 600px; /* No deja que la carta se estire infinitamente */
+    min-width: 300px; /* Evita que la carta se "apriete" demasiado y se rompa el texto */
+    height: 220px;
+    background-color: #333335;
+    border-radius: 9px;
+    overflow: hidden; /* Corta la imagen para que respete las esquinas redondeadas */
+    transition: transform 0.2s ease; /* Suaviza el efecto de hover */
+    cursor: pointer;
+}
+
+/* 2. FEEDBACK VISUAL:
+   Esencial en exámenes para demostrar que cuidas la Experiencia de Usuario (UX). */
+.card-container:hover {
+    transform: translateY(-5px); /* La carta "flota" al pasar el mouse */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. TRATAMIENTO DE IMÁGENES:
+   'object-fit: cover' es el salvavidas de los programadores. 
+   Evita que la imagen de la API se vea estirada o aplastada. */
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* 4. CAJA DE INFORMACIÓN:
+   Usa 'flex-direction: column' para apilar el nombre, estado y locación. */
+.card-info-box {
+    padding: 15px;
+    min-width: 0; /* Truco técnico: evita que el texto largo rompa el flexbox */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribuye el texto arriba, en medio y abajo */
+    color: white;
+}
+
+/* 5. CLASE ACTIVA (Viene del estado de React):
+   Esta clase se añade cuando 'estado' es true en Card.tsx. */
+.card-active {
+    outline: 3px solid #97ce4c; /* Resalta la carta seleccionada */
+    box-shadow: 0 0 20px rgba(151, 206, 76, 0.5);
+}
+
+/* 6. INDICADORES DE ESTADO DINÁMICOS:
+   Estas clases (.alive, .dead) se aplican según lo que recibes de la API. */
+.status-dot {
+    height: 0.5rem;
+    width: 0.5rem;
+    margin-right: 0.375rem;
+    border-radius: 50%; /* Hace que el span sea un círculo perfecto */
+}
+.alive { background-color: #55cc44; }
+.dead { background-color: #d63d2e; }
+.unknown { background-color: #9e9e9e; }
+
+/* ---------------------------------------------------------
+   7. RESPONSIVO (EL CAMBIO DE ACOMODO):
+   Este es el "Breakdown" para celulares pequeños.
+   --------------------------------------------------------- */
+@media (max-width: 500px) {
+    .card-container {
+        /* CAMBIO CLAVE: La carta deja de ser horizontal y pasa a ser vertical */
+        flex-direction: column; 
+        height: auto; /* El alto ya no es fijo de 220px, crece según el contenido */
+    }
+    .card-image-box {
+        width: 100%; /* La imagen ahora ocupa todo el ancho arriba */
+        height: 250px;
+    }
+}.card-container {
+    display: flex;
+    /* En lugar de width fijo, usamos esto para que la tarjeta
+       pueda encogerse si el navegador lo necesita */
+    width: 100%; 
+    max-width: 600px; 
+    min-width: 300px; /* Evita que se haga un fideo */
+    height: 220px;
+    background-color: #3c3e44;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.card-container:hover {
+    transform: translateY(-5px); /* Efecto de elevación */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* Imagen a la izquierda */
+
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Información a la derecha */
+.card-info-box {
+    padding: 15px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    text-align: left;
+}
+
+.card-active {
+    outline: 3px solid #97ce4c; /* Verde neón de Rick & Morty */
+    box-shadow: 0 0 20px rgba(151, 206, 76, 0.5);
+}
+
+.char-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.char-status {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-dot {
+    height: 0.5rem;
+    width: 0.5rem;
+    margin-right: 0.375rem;
+    border-radius: 50%;
+}
+
+/* Colores de los estados */
+.alive { background-color: #55cc44; }
+.dead { background-color: #d63d2e; }
+.unknown { background-color: #9e9e9e; }
+
+.info-label {
+    color: #9e9e9e; /* Gris para las etiquetas secundarias */
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 18px;
+    margin: 0;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    color: #ff9800; /* Un color que resalte al pasar el mouse */
+}
+
+/* RESPONSIVO: Se vuelve vertical en pantallas chicas */
+@media (max-width: 500px) {
+    .card-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .card-image-box {
+        width: 100%;
+        height: 250px;
+    }
+}
